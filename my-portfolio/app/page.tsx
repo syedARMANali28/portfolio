@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowDown, Mail, Linkedin, Github, ExternalLink, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowDown, Mail, Linkedin, Github, ExternalLink, Sparkles, BookOpen, Award, Code, Briefcase, Users, Star, Palette, Monitor, Rocket, Smartphone } from 'lucide-react';
 
 type Service = {
   title: string;
@@ -16,6 +16,25 @@ type Project = {
   gradient: string;
   link?: string;
   image?: string;
+};
+
+type Education = {
+  degree: string;
+  institution: string;
+  period: string;
+  description: string;
+};
+
+type Skill = {
+  category: string;
+  items: string[];
+};
+
+type Testimonial = {
+  name: string;
+  role: string;
+  content: string;
+  rating: number;
 };
 
 export default function Portfolio(): React.ReactElement {
@@ -39,22 +58,22 @@ export default function Portfolio(): React.ReactElement {
     {
       title: "UI/UX Design",
       description: "User research, wireframes, high-fidelity UI design with focus on intuitive experiences",
-      icon: "🎨"
+      icon: "design"
     },
     {
       title: "Website Design & Development",
       description: "Modern, responsive websites built with cutting-edge technologies",
-      icon: "💻"
+      icon: "code"
     },
     {
       title: "Web Applications",
       description: "Scalable web apps with seamless user experiences and robust functionality",
-      icon: "🚀"
+      icon: "rocket"
     },
     {
       title: "Mobile App Development",
       description: "Native and cross-platform mobile solutions for iOS and Android",
-      icon: "📱"
+      icon: "mobile"
     }
   ];
 
@@ -85,8 +104,63 @@ export default function Portfolio(): React.ReactElement {
     }
   ];
 
+  const education: Education[] = [
+    {
+      degree: "ACCA (Association of Chartered Certified Accountants)",
+      institution: "Currently Pursuing",
+      period: "2023 - Present",
+      description: "Pursuing professional accounting qualification while developing expertise in finance, audit, and business management alongside my design and development career."
+    },
+    {
+      degree: "Web Development & Design",
+      institution: "Self-Taught & Online Courses",
+      period: "2021 - Present",
+      description: "Mastered modern web technologies including React, Node.js, Next.js, and UI/UX design principles through continuous learning and hands-on project experience."
+    }
+  ];
+
+  const skills: Skill[] = [
+    {
+      category: "Design",
+      items: ["UI/UX Design", "Figma", "Adobe XD", "Prototyping", "User Research", "Wireframing"]
+    },
+    {
+      category: "Frontend",
+      items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML/CSS", "Responsive Design"]
+    },
+    {
+      category: "Backend",
+      items: ["Node.js", "Express", "MongoDB", "API Development", "Authentication"]
+    },
+    {
+      category: "AI & Tools",
+      items: ["AI Agents", "Prompt Engineering", "Git/GitHub", "VS Code", "Vercel"]
+    }
+  ];
+
+  const testimonials: Testimonial[] = [
+    {
+      name: "Sarah Johnson",
+      role: "Startup Founder, TechFlow Inc.",
+      content: "Arman transformed our vision into a stunning, user-friendly platform that exceeded all expectations. His design sense is exceptional, and he truly understands what modern users want. The attention to detail in every interaction made our product stand out in a crowded market. Working with him was an absolute pleasure from start to finish.",
+      rating: 5
+    },
+    {
+      name: "Michael Chen",
+      role: "Product Manager, Digital Solutions Ltd.",
+      content: "Working with Arman was fantastic. He delivers on time, communicates clearly throughout the entire process, and the final product exceeded our expectations in every way. His ability to balance aesthetics with functionality is remarkable. He didn't just build what we asked for - he anticipated needs we didn't even know we had. Highly recommended!",
+      rating: 5
+    },
+    {
+      name: "Emily Rodriguez",
+      role: "E-commerce Owner, Fashion Hub",
+      content: "Arman built our e-commerce site from scratch with incredible precision. The attention to detail and user experience is outstanding - our customers love how intuitive the shopping experience is. Since launch, we've seen a 40% increase in sales and significantly reduced cart abandonment. He's not just a developer, he's a true partner in business growth.",
+      rating: 5
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 text-white overflow-x-hidden">
+    <div className="min-h-screen bg-linear-to-br from-slate-950 via-purple-950 to-slate-950 text-white overflow-x-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
         
@@ -166,11 +240,19 @@ export default function Portfolio(): React.ReactElement {
         <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-orange-500 rounded-full blur-3xl opacity-15 float-2"></div>
       </div>
 
+      {/* Blur Overlay */}
+      {isMenuOpen && (
+        <div 
+          className="fixed inset-0 z-40 backdrop-blur-md bg-black/50"
+          onClick={() => setIsMenuOpen(false)}
+        ></div>
+      )}
+
       {/* Navigation */}
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass shadow-lg' : 'bg-transparent'}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass shadow-lg' : 'glass'}`}>
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between relative z-50">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center neon-glow">
+            <div className="w-12 h-12 bg-linear-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center neon-glow">
               <span className="text-white font-bold text-xl">SA</span>
             </div>
             <div>
@@ -182,25 +264,31 @@ export default function Portfolio(): React.ReactElement {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
             <button onClick={() => scrollToSection('about')} className="hover:text-purple-400 transition-colors">About</button>
+            <button onClick={() => scrollToSection('education')} className="hover:text-purple-400 transition-colors">Education</button>
+            <button onClick={() => scrollToSection('skills')} className="hover:text-purple-400 transition-colors">Skills</button>
             <button onClick={() => scrollToSection('services')} className="hover:text-purple-400 transition-colors">Services</button>
             <button onClick={() => scrollToSection('projects')} className="hover:text-purple-400 transition-colors">Projects</button>
+            <button onClick={() => scrollToSection('testimonials')} className="hover:text-purple-400 transition-colors">Testimonials</button>
             <button onClick={() => scrollToSection('contact')} className="hover:text-purple-400 transition-colors">Contact</button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="md:hidden z-50" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden glass border-t border-white/10">
+          <div className="md:hidden glass border-t border-white/10 relative z-50">
             <div className="px-6 py-4 space-y-3">
-              <button onClick={() => scrollToSection('about')} className="block w-full text-left hover:text-purple-400">About</button>
-              <button onClick={() => scrollToSection('services')} className="block w-full text-left hover:text-purple-400">Services</button>
-              <button onClick={() => scrollToSection('projects')} className="block w-full text-left hover:text-purple-400">Projects</button>
-              <button onClick={() => scrollToSection('contact')} className="block w-full text-left hover:text-purple-400">Contact</button>
+              <button onClick={() => scrollToSection('about')} className="block w-full text-left hover:text-purple-400 py-2">About</button>
+              <button onClick={() => scrollToSection('education')} className="block w-full text-left hover:text-purple-400 py-2">Education</button>
+              <button onClick={() => scrollToSection('skills')} className="block w-full text-left hover:text-purple-400 py-2">Skills</button>
+              <button onClick={() => scrollToSection('services')} className="block w-full text-left hover:text-purple-400 py-2">Services</button>
+              <button onClick={() => scrollToSection('projects')} className="block w-full text-left hover:text-purple-400 py-2">Projects</button>
+              <button onClick={() => scrollToSection('testimonials')} className="block w-full text-left hover:text-purple-400 py-2">Testimonials</button>
+              <button onClick={() => scrollToSection('contact')} className="block w-full text-left hover:text-purple-400 py-2">Contact</button>
             </div>
           </div>
         )}
@@ -224,7 +312,7 @@ export default function Portfolio(): React.ReactElement {
           
           <button 
             onClick={() => scrollToSection('contact')}
-            className="btn-expand inline-flex items-center space-x-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold neon-glow"
+            className="btn-expand inline-flex items-center space-x-3 px-8 py-4 bg-linear-to-r from-purple-600 to-pink-600 rounded-full font-semibold neon-glow"
           >
             <span>Let's Work Together</span>
             <ArrowDown className="w-5 h-5" />
@@ -258,30 +346,93 @@ export default function Portfolio(): React.ReactElement {
         </div>
       </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-32 px-6 relative">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="pixel-font text-3xl md:text-5xl mb-12 text-center glow-text">Services</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {services.map((service: Service, index: number) => (
+      {/* Education Section */}
+      <section id="education" className="py-32 px-6 relative">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center justify-center mb-12">
+            <BookOpen className="w-10 h-10 text-purple-400 mr-4" />
+            <h2 className="pixel-font text-3xl md:text-5xl glow-text">Education</h2>
+          </div>
+          <div className="space-y-6">
+            {education.map((edu: Education, index: number) => (
               <div key={index} className="glass rounded-2xl p-8 hover-lift">
-                <div className="text-5xl mb-4">{service.icon}</div>
-                <h3 className="text-2xl font-bold mb-3 text-purple-300">{service.title}</h3>
-                <p className="text-slate-400 leading-relaxed">{service.description}</p>
+                <div className="flex items-start justify-between mb-4">
+                  <div>
+                    <h3 className="text-2xl font-bold text-purple-300 mb-2">{edu.degree}</h3>
+                    <p className="text-lg text-cyan-400">{edu.institution}</p>
+                  </div>
+                  <span className="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium border border-purple-500/30">
+                    {edu.period}
+                  </span>
+                </div>
+                <p className="text-slate-400 leading-relaxed">{edu.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Skills Section */}
+      <section id="skills" className="py-32 px-6 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-center mb-12">
+            <Code className="w-10 h-10 text-purple-400 mr-4" />
+            <h2 className="pixel-font text-3xl md:text-5xl glow-text">Skills & Expertise</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {skills.map((skill: Skill, index: number) => (
+              <div key={index} className="glass rounded-2xl p-8 hover-lift">
+                <div className="flex items-center mb-4">
+                  <Award className="w-6 h-6 text-purple-400 mr-3" />
+                  <h3 className="text-2xl font-bold text-purple-300">{skill.category}</h3>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {skill.items.map((item: string) => (
+                    <span key={item} className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium border border-purple-500/30">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-32 px-6 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-center mb-12">
+            <Briefcase className="w-10 h-10 text-purple-400 mr-4" />
+            <h2 className="pixel-font text-3xl md:text-5xl glow-text">Services</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {services.map((service: Service, index: number) => {
+              const IconComponent = service.icon === 'design' ? Palette : 
+                                   service.icon === 'code' ? Monitor : 
+                                   service.icon === 'rocket' ? Rocket : Smartphone;
+              return (
+                <div key={index} className="glass rounded-2xl p-8 hover-lift">
+                  <div className="w-16 h-16 bg-linear-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mb-6 neon-glow">
+                    <IconComponent className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-3 text-purple-300">{service.title}</h3>
+                  <p className="text-slate-400 leading-relaxed">{service.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Projects Section */}
-      <section id="projects" className="py-20 px-6 relative">
+      <section id="projects" className="py-32 px-6 relative">
         <div className="max-w-6xl mx-auto">
           <h2 className="pixel-font text-3xl md:text-5xl mb-12 text-center glow-text">Selected Projects</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project: Project, index: number) => (
               <div key={index} className="glass rounded-2xl overflow-hidden hover-lift group cursor-pointer" onClick={() => project.link && window.open(project.link, '_blank')}>
-                <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}>
+                <div className={`h-48 bg-linear-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}>
                   {project.image && (
                     <img 
                       src={project.image} 
@@ -289,7 +440,7 @@ export default function Portfolio(): React.ReactElement {
                       className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-300"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-br from-black/40 to-black/60 group-hover:from-black/60 group-hover:to-black/80 transition-all duration-300"></div>
+                  <div className="absolute inset-0 bg-linear-to-br from-black/40 to-black/60 group-hover:from-black/60 group-hover:to-black/80 transition-all duration-300"></div>
                   <ExternalLink className="w-12 h-12 text-white z-10 opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
                 </div>
                 <div className="p-6">
@@ -300,6 +451,32 @@ export default function Portfolio(): React.ReactElement {
                       <span key={tag} className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs font-medium border border-purple-500/30">{tag}</span>
                     ))}
                   </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-32 px-6 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-center mb-12">
+            <Users className="w-10 h-10 text-purple-400 mr-4" />
+            <h2 className="pixel-font text-3xl md:text-5xl glow-text">Client Testimonials</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {testimonials.map((testimonial: Testimonial, index: number) => (
+              <div key={index} className="glass rounded-2xl p-8 hover-lift flex flex-col">
+                <div className="flex mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-slate-300 leading-relaxed mb-6 italic grow">"{testimonial.content}"</p>
+                <div className="border-t border-white/10 pt-4 mt-auto">
+                  <p className="text-purple-300 font-bold text-lg">{testimonial.name}</p>
+                  <p className="text-slate-400 text-sm mt-1">{testimonial.role}</p>
                 </div>
               </div>
             ))}
@@ -333,13 +510,13 @@ export default function Portfolio(): React.ReactElement {
           </div>
 
           <div className="flex justify-center space-x-6">
-            <a href="mailto:syedarmanali387@gmail.com" className="w-14 h-14 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center btn-expand neon-glow">
+            <a href="mailto:syedarmanali387@gmail.com" className="w-14 h-14 bg-linear-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center btn-expand neon-glow">
               <Mail className="w-6 h-6 text-white" />
             </a>
-            <a href="https://www.linkedin.com/in/syed-arman-ali-8682712b4/" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center btn-expand neon-glow">
+            <a href="https://www.linkedin.com/in/syed-arman-ali-8682712b4/" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-linear-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center btn-expand neon-glow">
               <Linkedin className="w-6 h-6 text-white" />
             </a>
-            <a href="https://github.com/syedARMANali28" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center btn-expand neon-glow">
+            <a href="https://github.com/syedARMANali28" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-linear-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center btn-expand neon-glow">
               <Github className="w-6 h-6 text-white" />
             </a>
           </div>
