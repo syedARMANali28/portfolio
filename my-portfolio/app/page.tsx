@@ -169,9 +169,11 @@ export default function Portfolio(): React.ReactElement {
         }
         
         .glass {
-          background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: rgba(255, 255, 255, 0.08);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
         }
         
         .glow-text {
@@ -249,7 +251,7 @@ export default function Portfolio(): React.ReactElement {
       )}
 
       {/* Navigation */}
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass shadow-lg' : 'glass'}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass shadow-lg' : ''}`}>
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between relative z-50">
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 bg-linear-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center neon-glow">
@@ -294,6 +296,7 @@ export default function Portfolio(): React.ReactElement {
         )}
       </nav>
 
+      <main id="page-content">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center pt-20 px-6 pb-20">
         <div className="relative z-10 max-w-5xl mx-auto text-center">
@@ -522,6 +525,7 @@ export default function Portfolio(): React.ReactElement {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <footer className="glass border-t border-white/10 py-8">
